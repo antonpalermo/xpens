@@ -11,7 +11,7 @@ import {
     ledgerInvitationsTable,
     ledgerMembersTable,
     ledgersTable
-} from '../backup-schemas/ledgers'
+} from '../schemas.old/ledgers'
 import { account, session, user } from './auth'
 import { entriesTable } from './entries'
 import { formTable } from './form'

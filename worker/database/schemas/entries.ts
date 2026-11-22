@@ -9,7 +9,7 @@ import {
 import { createInsertSchema, createSelectSchema } from 'drizzle-zod'
 import { z } from 'zod'
 import nanoid from '../../lib/nanoid'
-import { ledgersTable } from '../backup-schemas/ledgers'
+import { ledgersTable } from '../schemas.old/ledgers'
 import { user } from './auth'
 
 export const ENTRY_TYPES = ['debit', 'credit'] as const

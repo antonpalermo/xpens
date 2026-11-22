@@ -1,5 +1,10 @@
 import { sql } from 'drizzle-orm'
 import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core'
+import {
+    createInsertSchema,
+    createSelectSchema,
+    createUpdateSchema
+} from 'drizzle-zod'
 
 import nanoid from '@/lib/nanoid'
 
@@ -21,3 +26,7 @@ export const ledgers = sqliteTable(
     },
     table => [index('ledgers_id_index').on(table.id)]
 )
+
+export const SELECT_LEDGER_DTO = createSelectSchema(ledgers)
+export const UPDATE_LEDGER_DTO = createUpdateSchema(ledgers)
+export const INSERT_LEDGER_DTO = createInsertSchema(ledgers)

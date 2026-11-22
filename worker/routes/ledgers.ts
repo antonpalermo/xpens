@@ -1,72 +1,42 @@
-import { Hono } from 'hono'
-import {
-    createLedgerSchema,
-    transferOwnershipSchema,
-    updateLedgerSchema
-} from '@/database/schemas'
-import { requireLedgerRole } from '@/lib/ledger-access'
+import { env } from 'cloudflare:workers'
+import type { Hono } from 'hono'
+import type z from 'zod'
+import { createDatabase } from '@/database/create-db'
+import { INSERT_LEDGER_DTO, ledgers } from '@/database/schemas/ledgers'
+import type { HonoBindings } from '@/index'
+
 import { validate } from '@/lib/validator'
-import * as LedgersService from '@/services/ledgers'
 import * as HTTPStatus from '@/status-codes'
-import type { HonoBindings } from '../index.old'
+import * as HTTPPhrases from '@/status-phrases'
 
-const routes = new Hono<HonoBindings>({ strict: false }).basePath('/ledgers')
+async function createLedger(ledger: z.infer<typeof INSERT_LEDGER_DTO>) {
+    const db = createDatabase(env.DATABASE)
+    return db.insert(ledgers).values(ledger).returning()
+}
 
-routes
-    .get('/', async ctx => {
-        return ctx.json(
-            await LedgersService.getLedgersForUser(ctx.get('user').id)
-        )
-    })
-    .post('/', validate('json', createLedgerSchema), async ctx => {
-        const ledger = await LedgersService.create(
-            ctx.req.valid('json'),
-            ctx.get('user').id
-        )
-
-        return ctx.json(ledger, HTTPStatus.CREATED)
-    })
-    .get('/:ledgerId', requireLedgerRole('viewer'), async ctx => {
-        const ledger = await LedgersService.getLedger(ctx.get('ledgerId'))
-
-        return ctx.json({ ...ledger, role: ctx.get('ledgerRole') })
-    })
-    .patch(
-        '/:ledgerId',
-        requireLedgerRole('admin'),
-        validate('json', updateLedgerSchema),
+export default function registerLedgerRoutes(app: Hono<HonoBindings>) {
+    app.on(
+        ['GET', 'POST'],
+        '/ledgers',
+        validate('json', INSERT_LEDGER_DTO),
         async ctx => {
-            const ledger = await LedgersService.update(
-                ctx.get('ledgerId'),
-                ctx.req.valid('json')
-            )
+            switch (ctx.req.method) {
+                case 'GET':
+                    break
+                case 'POST':
+                    try {
+                        const payload = ctx.req.valid('json')
+                        const ledger = await createLedger(payload)
 
-            return ctx.json({ ...ledger, role: ctx.get('ledgerRole') })
+                        return ctx.json(ledger, HTTPStatus.CREATED)
+                    } catch (error) {
+                        return ctx.json(
+                            { msg: 'unable to create ledger', cause: error },
+                            HTTPStatus.INTERNAL_SERVER_ERROR
+                        )
+                    }
+                    break
+            }
         }
     )
-    .delete('/:ledgerId', requireLedgerRole('owner'), async ctx => {
-        await LedgersService.remove(ctx.get('ledgerId'))
-
-        return ctx.json({ msg: 'ledger deleted' })
-    })
-    .post(
-        '/:ledgerId/transfer',
-        requireLedgerRole('owner'),
-        validate('json', transferOwnershipSchema),
-        async ctx => {
-            return ctx.json(
-                await LedgersService.transferOwnership(
-                    ctx.get('ledgerId'),
-                    ctx.get('user').id,
-                    ctx.req.valid('json').userId
-                )
-            )
-        }
-    )
-    .post('/:ledgerId/leave', requireLedgerRole('viewer'), async ctx => {
-        return ctx.json(
-            await LedgersService.leave(ctx.get('ledgerId'), ctx.get('user').id)
-        )
-    })
-
-export default routes
+}
