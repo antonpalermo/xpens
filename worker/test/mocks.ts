@@ -3,7 +3,7 @@ import { betterAuth } from 'better-auth'
 import { drizzleAdapter } from 'better-auth/adapters/drizzle'
 import { testUtils } from 'better-auth/plugins'
 import { drizzle } from 'drizzle-orm/d1'
-import * as authSchema from '@/database/schemas/auth'
+import * as authSchema from '@/database/schemas.old/auth'
 
 // `@/lib/auth` cannot be mocked with `vi.mock`: everything reached through
 // `@/index` (the Worker under test) loads in its own module cache, isolated

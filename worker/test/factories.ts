@@ -1,5 +1,5 @@
 import { db } from '@/database/db'
-import type { LedgerRole } from '@/database/schemas'
+import type { LedgerRole } from '@/database/schemas.old'
 import {
     account,
     entriesTable,
@@ -9,7 +9,7 @@ import {
     ledgerMembersTable,
     ledgersTable,
     user
-} from '@/database/schemas'
+} from '@/database/schemas.old'
 import app from '@/index.old'
 import nanoid from '@/lib/nanoid'
 import { createBlankFields } from '@/services/forms'

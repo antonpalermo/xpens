@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import type { LedgerRole } from '@/database/schemas'
+import type { LedgerRole } from '@/database/schemas.old'
 import { hasRole, outranks, ROLE_RANK } from '@/lib/ledger-access'
 import { createLedger, createUser, req } from '@/test/factories'
 import { signInAs } from '@/test/mocks'

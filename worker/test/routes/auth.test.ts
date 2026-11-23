@@ -3,7 +3,7 @@ import { createEmailVerificationToken } from 'better-auth/api'
 import { eq } from 'drizzle-orm'
 import { describe, expect, test } from 'vitest'
 import { db } from '@/database/db'
-import { account, user, verification } from '@/database/schemas'
+import { account, user, verification } from '@/database/schemas.old'
 import { createAccountFor, createUser, req } from '@/test/factories'
 
 function signUp(body: { name: string; email: string; password: string }) {

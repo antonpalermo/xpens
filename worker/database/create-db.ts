@@ -1,5 +1,5 @@
 import { drizzle } from 'drizzle-orm/d1'
-import * as schema from './schemas'
+import * as schema from './schemas.old'
 
 export type DB = ReturnType<typeof createDatabase>
 

@@ -9,7 +9,7 @@ import {
 import { createSelectSchema } from 'drizzle-zod'
 import { z } from 'zod'
 import nanoid from '../../lib/nanoid'
-import { user } from '../schemas/auth'
+import { user } from './auth'
 
 export const LEDGER_ROLES = ['viewer', 'member', 'admin', 'owner'] as const
 // `owner` is never assignable directly — it moves only via POST /transfer.

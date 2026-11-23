@@ -7,14 +7,14 @@
  * relations extracted, the table modules form a plain acyclic graph.
  */
 import { relations } from 'drizzle-orm'
+import { account, session, user } from './auth'
+import { entriesTable } from './entries'
+import { formTable } from './form'
 import {
     ledgerInvitationsTable,
     ledgerMembersTable,
     ledgersTable
-} from '../schemas.old/ledgers'
-import { account, session, user } from './auth'
-import { entriesTable } from './entries'
-import { formTable } from './form'
+} from './ledgers'
 
 export const userRelations = relations(user, ({ many }) => ({
     sessions: many(session),

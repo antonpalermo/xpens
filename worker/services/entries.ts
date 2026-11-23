@@ -20,7 +20,7 @@ import {
     entryTypeFor,
     type updateEntrySchema,
     user
-} from '@/database/schemas'
+} from '@/database/schemas.old'
 import * as HTTPStatus from '@/status-codes'
 
 const SORT_COLUMNS = {

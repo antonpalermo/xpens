@@ -7,7 +7,7 @@ import {
     type LedgerRole,
     ledgerMembersTable,
     user
-} from '@/database/schemas'
+} from '@/database/schemas.old'
 import { outranks } from '@/lib/ledger-access'
 import * as HTTPStatus from '@/status-codes'
 

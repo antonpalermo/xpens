@@ -8,7 +8,7 @@ import {
     ledgerMembersTable,
     ledgersTable,
     type updateLedgerSchema
-} from '@/database/schemas'
+} from '@/database/schemas.old'
 import nanoid from '@/lib/nanoid'
 import * as HTTPStatus from '@/status-codes'
 import { createBlankFields } from './forms'

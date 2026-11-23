@@ -8,7 +8,7 @@ import {
     ledgerMembersTable,
     ledgersTable,
     user
-} from '@/database/schemas'
+} from '@/database/schemas.old'
 import { outranks } from '@/lib/ledger-access'
 import nanoid from '@/lib/nanoid'
 import * as HTTPStatus from '@/status-codes'

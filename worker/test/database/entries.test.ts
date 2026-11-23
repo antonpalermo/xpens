@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { entryTypeFor } from '@/database/schemas'
+import { entryTypeFor } from '@/database/schemas.old'
 
 describe('entryTypeFor', () => {
     test('a negative amount is a debit', () => {

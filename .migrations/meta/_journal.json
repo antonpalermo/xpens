@@ -5,78 +5,8 @@
         {
             "idx": 0,
             "version": "6",
-            "when": 1778506848384,
-            "tag": "0000_big_old_lace",
-            "breakpoints": true
-        },
-        {
-            "idx": 1,
-            "version": "6",
-            "when": 1778598003983,
-            "tag": "0001_adorable_surge",
-            "breakpoints": true
-        },
-        {
-            "idx": 2,
-            "version": "6",
-            "when": 1778850793899,
-            "tag": "0002_bent_rattler",
-            "breakpoints": true
-        },
-        {
-            "idx": 3,
-            "version": "6",
-            "when": 1778851151113,
-            "tag": "0003_amazing_venus",
-            "breakpoints": true
-        },
-        {
-            "idx": 4,
-            "version": "6",
-            "when": 1781190825055,
-            "tag": "0004_lonely_the_initiative",
-            "breakpoints": true
-        },
-        {
-            "idx": 5,
-            "version": "6",
-            "when": 1781278918166,
-            "tag": "0005_glossy_nehzno",
-            "breakpoints": true
-        },
-        {
-            "idx": 6,
-            "version": "6",
-            "when": 1784195485606,
-            "tag": "0006_low_captain_cross",
-            "breakpoints": true
-        },
-        {
-            "idx": 7,
-            "version": "6",
-            "when": 1786525516055,
-            "tag": "0007_daily_tigra",
-            "breakpoints": true
-        },
-        {
-            "idx": 8,
-            "version": "6",
-            "when": 1787418996432,
-            "tag": "0008_sharp_marten_broadcloak",
-            "breakpoints": true
-        },
-        {
-            "idx": 9,
-            "version": "6",
-            "when": 1787563912745,
-            "tag": "0009_lazy_psynapse",
-            "breakpoints": true
-        },
-        {
-            "idx": 10,
-            "version": "6",
-            "when": 1787612983965,
-            "tag": "0010_abandoned_expediter",
+            "when": 1795362531322,
+            "tag": "0000_mixed_mindworm",
             "breakpoints": true
         }
     ]

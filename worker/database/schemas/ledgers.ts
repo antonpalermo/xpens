@@ -6,7 +6,7 @@ import {
     createUpdateSchema
 } from 'drizzle-zod'
 
-import nanoid from '@/lib/nanoid'
+import nanoid from '../../lib/nanoid'
 
 export const ledgers = sqliteTable(
     'ledgers',

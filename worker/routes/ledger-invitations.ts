@@ -1,5 +1,5 @@
 import { Hono } from 'hono'
-import { createInvitationSchema } from '@/database/schemas'
+import { createInvitationSchema } from '@/database/schemas.old'
 import { sendLedgerInvite } from '@/lib/email'
 import { requireLedgerRole } from '@/lib/ledger-access'
 import { validate } from '@/lib/validator'

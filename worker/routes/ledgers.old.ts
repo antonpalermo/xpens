@@ -3,7 +3,7 @@ import {
     createLedgerSchema,
     transferOwnershipSchema,
     updateLedgerSchema
-} from '@/database/schemas'
+} from '@/database/schemas.old'
 import { requireLedgerRole } from '@/lib/ledger-access'
 import { validate } from '@/lib/validator'
 import * as LedgersService from '@/services/ledgers'

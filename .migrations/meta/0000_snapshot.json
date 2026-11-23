@@ -1,11 +1,11 @@
 {
     "version": "6",
     "dialect": "sqlite",
-    "id": "2ee8c62d-b95a-4175-b0ac-f6305dfca39a",
+    "id": "84c85eba-a9d5-4def-9237-013431cb70b1",
     "prevId": "00000000-0000-0000-0000-000000000000",
     "tables": {
-        "forms": {
-            "name": "forms",
+        "ledgers": {
+            "name": "ledgers",
             "columns": {
                 "id": {
                     "name": "id",
@@ -14,8 +14,15 @@
                     "notNull": true,
                     "autoincrement": false
                 },
-                "schema": {
-                    "name": "schema",
+                "name": {
+                    "name": "name",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "description": {
+                    "name": "description",
                     "type": "text",
                     "primaryKey": false,
                     "notNull": false,
@@ -39,10 +46,10 @@
                 }
             },
             "indexes": {
-                "forms_id_unique": {
-                    "name": "forms_id_unique",
+                "ledgers_id_index": {
+                    "name": "ledgers_id_index",
                     "columns": ["id"],
-                    "isUnique": true
+                    "isUnique": false
                 }
             },
             "foreignKeys": {},

@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm'
 import { describe, expect, test } from 'vitest'
 import { db } from '@/database/db'
-import { user as userTable } from '@/database/schemas'
+import { user as userTable } from '@/database/schemas.old'
 import {
     createInvitation,
     createLedger,

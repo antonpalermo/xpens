@@ -2,7 +2,7 @@ import { and, eq } from 'drizzle-orm'
 import { createMiddleware } from 'hono/factory'
 import { HTTPException } from 'hono/http-exception'
 import { db } from '@/database/db'
-import { type LedgerRole, ledgerMembersTable } from '@/database/schemas'
+import { type LedgerRole, ledgerMembersTable } from '@/database/schemas.old'
 import * as HTTPStatus from '@/status-codes'
 import type { HonoBindings } from '../index.old'
 

@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm'
 import { describe, expect, test } from 'vitest'
 import { db } from '@/database/db'
-import { user } from '@/database/schemas'
+import { user } from '@/database/schemas.old'
 import * as HTTPStatus from '@/status-codes'
 import { createEntry, createLedger, createUser, req } from '@/test/factories'
 import { signInAs } from '@/test/mocks'
