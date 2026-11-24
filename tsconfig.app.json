@@ -24,5 +24,6 @@
             "@/*": ["./app/*"]
         }
     },
-    "include": ["app"]
+    "include": ["app", ".old/types.ts"],
+    "exclude": [".old"]
 }
