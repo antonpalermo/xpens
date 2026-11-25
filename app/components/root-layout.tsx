@@ -1,3 +1,10 @@
+import { Outlet } from '@tanstack/react-router'
+import { TooltipProvider } from '@/components/ui/tooltip'
+
 export default function RootLayout() {
-    return <div></div>
+    return (
+        <TooltipProvider>
+            <Outlet />
+        </TooltipProvider>
+    )
 }

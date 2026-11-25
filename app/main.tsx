@@ -7,7 +7,6 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
 import './index.css'
-import { Toaster } from '@/components/ui/sonner'
 import { routeTree } from '@/routeTree.gen'
 
 const client = new QueryClient()
@@ -25,7 +24,6 @@ createRoot(document.getElementById('root') as HTMLElement).render(
         <QueryClientProvider client={client}>
             <RouterProvider router={router} />
             <ReactQueryDevtools />
-            <Toaster />
         </QueryClientProvider>
         <TanStackDevtools plugins={[formDevtoolsPlugin()]} />
     </StrictMode>
