@@ -5,7 +5,7 @@ import {
     createSelectSchema,
     createUpdateSchema
 } from 'drizzle-zod'
-
+import z from 'zod'
 import nanoid from '../../lib/nanoid'
 
 export const ledgers = sqliteTable(
@@ -27,6 +27,13 @@ export const ledgers = sqliteTable(
     table => [index('ledgers_id_index').on(table.id)]
 )
 
-export const SELECT_LEDGER_DTO = createSelectSchema(ledgers)
+export const SELECT_LEDGER_DTO = createSelectSchema(ledgers, {
+    id: z.string(),
+    name: z.string(),
+    description: z.string().optional(),
+    createdAt: z.date(),
+    updatedAt: z.date()
+})
+
 export const UPDATE_LEDGER_DTO = createUpdateSchema(ledgers)
 export const INSERT_LEDGER_DTO = createInsertSchema(ledgers)

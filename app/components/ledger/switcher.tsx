@@ -1,6 +1,4 @@
 import { useQuery } from '@tanstack/react-query'
-import z from 'zod'
-
 import { Button } from '@/components/ui/button'
 import {
     DropdownMenu,
@@ -10,24 +8,18 @@ import {
     DropdownMenuLabel,
     DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
+import { LEDGER_KEYS } from '@/contants'
 import { request } from '@/lib/request'
-
-import { SELECT_LEDGER_DTO } from '../../../worker/database/schemas/ledgers'
+import type { Ledger } from '@/types'
 
 function Ledgers() {
     const { data, isPending, isError } = useQuery({
-        queryKey: ['all'],
-        queryFn: async () =>
-            await request<z.infer<typeof SELECT_LEDGER_DTO>[]>('/api/ledgers')
+        queryKey: LEDGER_KEYS.all,
+        queryFn: async () => await request<Ledger[]>('/api/ledgers')
     })
 
-    if (isPending) {
-        return <div>loading</div>
-    }
-
-    if (isError) {
-        return <div>error</div>
-    }
+    if (isPending) return <div>loading</div> // use skeleton here
+    if (isError) return <div>error</div>
 
     return data.map(ledger => (
         <DropdownMenuItem key={ledger.id}>{ledger.name}</DropdownMenuItem>
