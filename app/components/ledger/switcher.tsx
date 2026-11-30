@@ -11,22 +11,26 @@ import {
 import { LEDGER_KEYS } from '@/contants'
 import { request } from '@/lib/request'
 import type { Ledger } from '@/types'
+import { Skeleton } from '../ui/skeleton'
 
-function Ledgers() {
-    const { data, isPending, isError } = useQuery({
+function useLedgers() {
+    return useQuery({
         queryKey: LEDGER_KEYS.all,
         queryFn: async () => await request<Ledger[]>('/api/ledgers')
     })
+}
 
-    if (isPending) return <div>loading</div> // use skeleton here
-    if (isError) return <div>error</div>
-
-    return data.map(ledger => (
+function Ledgers({ ledgers }: { ledgers: Ledger[] }) {
+    return ledgers.map(ledger => (
         <DropdownMenuItem key={ledger.id}>{ledger.name}</DropdownMenuItem>
     ))
 }
 
 export function LedgerSwitcher() {
+    const { data: ledgers, isPending, isError } = useLedgers()
+
+    if (isError) return <div>Error...</div>
+
     return (
         <DropdownMenu>
             <DropdownMenuTrigger
@@ -35,7 +39,11 @@ export function LedgerSwitcher() {
             <DropdownMenuContent>
                 <DropdownMenuGroup>
                     <DropdownMenuLabel>Ledgers</DropdownMenuLabel>
-                    <Ledgers />
+                    {isPending ? (
+                        <Skeleton className="w-full h-5" />
+                    ) : (
+                        <Ledgers ledgers={ledgers} />
+                    )}
                 </DropdownMenuGroup>
             </DropdownMenuContent>
         </DropdownMenu>
