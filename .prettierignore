@@ -1,6 +1,0 @@
-node_modules
-dist
-.wrangler
-.tanstack
-**/*.gen.ts
-worker-configuration.d.ts
