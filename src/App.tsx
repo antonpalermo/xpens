@@ -1,13 +1,13 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import cloudflareLogo from './assets/cloudflare.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useState } from "react";
+import reactLogo from "./assets/react.svg";
+import viteLogo from "./assets/vite.svg";
+import cloudflareLogo from "./assets/cloudflare.svg";
+import heroImg from "./assets/hero.png";
+import "./App.css";
 
 function App() {
-    const [count, setCount] = useState(0)
-    const [name, setName] = useState('unknown')
+    const [count, setCount] = useState(0);
+    const [name, setName] = useState("unknown");
 
     return (
         <>
@@ -30,23 +30,23 @@ function App() {
                 <div>
                     <h1>Get started with Cloudflare</h1>
                     <p>
-                        Edit <code>src/App.tsx</code> or{' '}
-                        <code>worker/index.ts</code> and save to test{' '}
+                        Edit <code>src/App.tsx</code> or{" "}
+                        <code>worker/index.ts</code> and save to test{" "}
                         <code>HMR</code>
                     </p>
                 </div>
                 <ul
                     style={{
-                        display: 'flex',
-                        gap: '1rem',
-                        listStyle: 'none',
-                        padding: 0
+                        display: "flex",
+                        gap: "1rem",
+                        listStyle: "none",
+                        padding: 0,
                     }}
                 >
                     <li>
                         <button
                             className="counter"
-                            onClick={() => setCount(count => count + 1)}
+                            onClick={() => setCount((count) => count + 1)}
                         >
                             Count is {count}
                         </button>
@@ -55,9 +55,11 @@ function App() {
                         <button
                             className="counter"
                             onClick={() => {
-                                fetch('/api/')
-                                    .then(res => res.json())
-                                    .then(data => setName(data.name))
+                                fetch("/api/")
+                                    .then((res) => res.json())
+                                    .then((data) =>
+                                        setName(JSON.stringify(data)),
+                                    );
                             }}
                             aria-label="get name"
                         >
@@ -184,7 +186,7 @@ function App() {
             <div className="ticks"></div>
             <section id="spacer"></section>
         </>
-    )
+    );
 }
 
-export default App
+export default App;

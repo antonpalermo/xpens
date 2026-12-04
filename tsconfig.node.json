@@ -4,11 +4,12 @@
         "target": "es2023",
         "lib": ["ES2023"],
         "types": ["node"],
+        "moduleResolution": "bundler",
         "skipLibCheck": true,
 
         /* Bundler mode */
-        "module": "nodenext",
-        "allowImportingTsExtensions": true,
+        "module": "esnext",
+        // "allowImportingTsExtensions": true,
         "verbatimModuleSyntax": true,
         "moduleDetection": "force",
         "noEmit": true,
