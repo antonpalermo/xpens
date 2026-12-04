@@ -1,16 +1,17 @@
 import { Hono } from "hono";
 
+import registerRoutes from "./route-registry";
+
 import * as HTTPStatusCodes from "./status-codes";
 import * as HTTPStatusPhrases from "./status-phrases";
 
-const app = new Hono();
+export type HonoBindings = {
+    Bindings: CloudflareBindings;
+};
 
-app.get("/api/", (c) => {
-    return c.json(
-        { status: HTTPStatusPhrases.OK, message: "success" },
-        HTTPStatusCodes.OK,
-    );
-});
+const app = new Hono<HonoBindings>({ strict: true }).basePath("/api");
+
+registerRoutes(app);
 
 app.notFound((c) => {
     return c.json(
