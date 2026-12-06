@@ -1,0 +1,84 @@
+{
+    "version": "7",
+    "dialect": "sqlite",
+    "id": "b8355746-c0b0-4f9c-a129-67f41e85e3e4",
+    "prevIds": ["00000000-0000-0000-0000-000000000000"],
+    "ddl": [
+        {
+            "name": "ledgers",
+            "entityType": "tables"
+        },
+        {
+            "table": "ledgers",
+            "name": "id",
+            "type": "text",
+            "notNull": false,
+            "autoincrement": false,
+            "default": null,
+            "generated": null,
+            "entityType": "columns"
+        },
+        {
+            "table": "ledgers",
+            "name": "name",
+            "type": "text",
+            "notNull": true,
+            "autoincrement": false,
+            "default": null,
+            "generated": null,
+            "entityType": "columns"
+        },
+        {
+            "table": "ledgers",
+            "name": "description",
+            "type": "text",
+            "notNull": false,
+            "autoincrement": false,
+            "default": null,
+            "generated": null,
+            "entityType": "columns"
+        },
+        {
+            "table": "ledgers",
+            "name": "created_at",
+            "type": "integer",
+            "notNull": true,
+            "autoincrement": false,
+            "default": "(cast(unixepoch('subsecond') * 1000 as integer))",
+            "generated": null,
+            "entityType": "columns"
+        },
+        {
+            "table": "ledgers",
+            "name": "updated_at",
+            "type": "integer",
+            "notNull": true,
+            "autoincrement": false,
+            "default": "(cast(unixepoch('subsecond') * 1000 as integer))",
+            "generated": null,
+            "entityType": "columns"
+        },
+        {
+            "table": "ledgers",
+            "name": "ledgers_id_index",
+            "columns": [
+                {
+                    "value": "id",
+                    "isExpression": false
+                }
+            ],
+            "isUnique": false,
+            "where": null,
+            "origin": "manual",
+            "entityType": "indexes"
+        },
+        {
+            "table": "ledgers",
+            "name": "ledgers_pk",
+            "columns": ["id"],
+            "nameExplicit": false,
+            "entityType": "pks"
+        }
+    ],
+    "renames": []
+}

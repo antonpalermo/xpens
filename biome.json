@@ -1,7 +1,13 @@
 {
     "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
-    "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
-    "files": { "includes": ["**", "!!**/dist", "!**/*.gen.ts"] },
+    "vcs": {
+        "enabled": true,
+        "clientKind": "git",
+        "useIgnoreFile": true
+    },
+    "files": {
+        "includes": ["**", "!!**/dist", "!**/*.gen.ts"]
+    },
     "formatter": {
         "enabled": true,
         "formatWithErrors": false,
@@ -33,7 +39,9 @@
     },
     "linter": {
         "enabled": true,
-        "rules": { "preset": "none" },
+        "rules": {
+            "preset": "none"
+        },
         "includes": [
             "**",
             "!dist",
@@ -55,16 +63,18 @@
             "jsxQuoteStyle": "double",
             "quoteProperties": "asNeeded",
             "trailingCommas": "none",
-            "semicolons": "asNeeded",
+            "semicolons": "always",
             "arrowParentheses": "asNeeded",
             "bracketSameLine": false,
-            "quoteStyle": "single",
+            "quoteStyle": "double",
             "attributePosition": "auto",
             "bracketSpacing": true
         }
     },
     "css": {
-        "parser": { "tailwindDirectives": true },
+        "parser": {
+            "tailwindDirectives": true
+        },
         "formatter": null,
         "linter": null,
         "assist": null
@@ -112,7 +122,9 @@
                         "useValidTypeof": "error",
                         "useYield": "error"
                     },
-                    "style": { "useErrorCause": "error" },
+                    "style": {
+                        "useErrorCause": "error"
+                    },
                     "suspicious": {
                         "noAsyncPromiseExecutor": "error",
                         "noCatchAssign": "error",
@@ -146,7 +158,12 @@
                 }
             }
         },
-        { "includes": ["**/*.{ts,tsx}"], "javascript": { "globals": [] } },
+        {
+            "includes": ["**/*.{ts,tsx}"],
+            "javascript": {
+                "globals": []
+            }
+        },
         {
             "includes": [
                 "**/*.{ts,tsx}",
@@ -160,7 +177,9 @@
             ],
             "linter": {
                 "rules": {
-                    "complexity": { "noArguments": "error" },
+                    "complexity": {
+                        "noArguments": "error"
+                    },
                     "correctness": {
                         "noConstAssign": "off",
                         "noGlobalObjectCalls": "off",
@@ -195,8 +214,12 @@
             "includes": ["**/*.{ts,tsx}"],
             "linter": {
                 "rules": {
-                    "complexity": { "noUselessTypeConstraint": "error" },
-                    "correctness": { "noUnusedVariables": "error" },
+                    "complexity": {
+                        "noUselessTypeConstraint": "error"
+                    },
+                    "correctness": {
+                        "noUnusedVariables": "error"
+                    },
                     "style": {
                         "noCommonJs": "error",
                         "noNamespace": "error",
@@ -227,7 +250,12 @@
                 }
             }
         },
-        { "includes": ["**/*.{ts,tsx}"], "linter": { "rules": {} } },
+        {
+            "includes": ["**/*.{ts,tsx}"],
+            "linter": {
+                "rules": {}
+            }
+        },
         {
             "includes": ["**/*.{ts,tsx}"],
             "javascript": {
@@ -396,7 +424,9 @@
                         "useValidTypeof": "error",
                         "useYield": "error"
                     },
-                    "style": { "useErrorCause": "error" },
+                    "style": {
+                        "useErrorCause": "error"
+                    },
                     "suspicious": {
                         "noAsyncPromiseExecutor": "error",
                         "noCatchAssign": "error",
@@ -430,7 +460,12 @@
                 }
             }
         },
-        { "includes": ["**/*.{ts,tsx}"], "javascript": { "globals": [] } },
+        {
+            "includes": ["**/*.{ts,tsx}"],
+            "javascript": {
+                "globals": []
+            }
+        },
         {
             "includes": [
                 "**/*.{ts,tsx}",
@@ -444,7 +479,9 @@
             ],
             "linter": {
                 "rules": {
-                    "complexity": { "noArguments": "error" },
+                    "complexity": {
+                        "noArguments": "error"
+                    },
                     "correctness": {
                         "noConstAssign": "off",
                         "noGlobalObjectCalls": "off",
@@ -479,8 +516,12 @@
             "includes": ["**/*.{ts,tsx}"],
             "linter": {
                 "rules": {
-                    "complexity": { "noUselessTypeConstraint": "error" },
-                    "correctness": { "noUnusedVariables": "error" },
+                    "complexity": {
+                        "noUselessTypeConstraint": "error"
+                    },
+                    "correctness": {
+                        "noUnusedVariables": "error"
+                    },
                     "style": {
                         "noCommonJs": "error",
                         "noNamespace": "error",
@@ -511,7 +552,12 @@
                 }
             }
         },
-        { "includes": ["**/*.{ts,tsx}"], "linter": { "rules": {} } },
+        {
+            "includes": ["**/*.{ts,tsx}"],
+            "linter": {
+                "rules": {}
+            }
+        },
         {
             "includes": ["**/*.{ts,tsx}"],
             "javascript": {
@@ -680,7 +726,9 @@
                         "useValidTypeof": "error",
                         "useYield": "error"
                     },
-                    "style": { "useErrorCause": "error" },
+                    "style": {
+                        "useErrorCause": "error"
+                    },
                     "suspicious": {
                         "noAsyncPromiseExecutor": "error",
                         "noCatchAssign": "error",
@@ -714,7 +762,12 @@
                 }
             }
         },
-        { "includes": ["**/*.{ts,tsx}"], "javascript": { "globals": [] } },
+        {
+            "includes": ["**/*.{ts,tsx}"],
+            "javascript": {
+                "globals": []
+            }
+        },
         {
             "includes": [
                 "**/*.{ts,tsx}",
@@ -728,7 +781,9 @@
             ],
             "linter": {
                 "rules": {
-                    "complexity": { "noArguments": "error" },
+                    "complexity": {
+                        "noArguments": "error"
+                    },
                     "correctness": {
                         "noConstAssign": "off",
                         "noGlobalObjectCalls": "off",
@@ -763,8 +818,12 @@
             "includes": ["**/*.{ts,tsx}"],
             "linter": {
                 "rules": {
-                    "complexity": { "noUselessTypeConstraint": "error" },
-                    "correctness": { "noUnusedVariables": "error" },
+                    "complexity": {
+                        "noUselessTypeConstraint": "error"
+                    },
+                    "correctness": {
+                        "noUnusedVariables": "error"
+                    },
                     "style": {
                         "noCommonJs": "error",
                         "noNamespace": "error",
@@ -795,7 +854,12 @@
                 }
             }
         },
-        { "includes": ["**/*.{ts,tsx}"], "linter": { "rules": {} } },
+        {
+            "includes": ["**/*.{ts,tsx}"],
+            "linter": {
+                "rules": {}
+            }
+        },
         {
             "includes": ["**/*.{ts,tsx}"],
             "javascript": {
@@ -929,14 +993,25 @@
                 ]
             }
         },
-        { "includes": ["app/routes/**/*.tsx"], "linter": { "rules": {} } },
+        {
+            "includes": ["app/routes/**/*.tsx"],
+            "linter": {
+                "rules": {}
+            }
+        },
         {
             "includes": ["app/components/ui/**/*.tsx"],
-            "linter": { "rules": {} }
+            "linter": {
+                "rules": {}
+            }
         }
     ],
     "assist": {
         "enabled": true,
-        "actions": { "source": { "organizeImports": "on" } }
+        "actions": {
+            "source": {
+                "organizeImports": "on"
+            }
+        }
     }
 }

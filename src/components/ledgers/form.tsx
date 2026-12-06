@@ -7,7 +7,7 @@ type Ledger = {
 const defaults: Ledger = { name: "" };
 
 const options = formOptions({
-    defaultValues: defaults,
+    defaultValues: defaults
 });
 
 export function LedgerForm() {
@@ -15,12 +15,12 @@ export function LedgerForm() {
         ...options,
         onSubmit: async ({ value }) => {
             console.log(value);
-        },
+        }
     });
 
     return (
         <form
-            onSubmit={(e) => {
+            onSubmit={e => {
                 e.preventDefault();
                 e.stopPropagation();
                 form.handleSubmit();
@@ -28,21 +28,19 @@ export function LedgerForm() {
         >
             <form.Field
                 name="name"
-                children={(fields) => (
+                children={fields => (
                     <>
                         <input
                             type="text"
                             value={fields.state.value}
                             onBlur={fields.handleBlur}
-                            onChange={(e) =>
-                                fields.handleChange(e.target.value)
-                            }
+                            onChange={e => fields.handleChange(e.target.value)}
                         />
                     </>
                 )}
             />
             <form.Subscribe
-                selector={(state) => [state.canSubmit, state.isSubmitting]}
+                selector={state => [state.canSubmit, state.isSubmitting]}
                 children={([canSubmit, isSubmitting]) => (
                     <button type="submit" disabled={!canSubmit}>
                         {isSubmitting ? "..." : "Create"}
