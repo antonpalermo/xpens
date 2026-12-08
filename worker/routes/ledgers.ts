@@ -1,5 +1,13 @@
 import { Hono } from "hono";
 import type { HonoBindings } from "..";
+import {
+    InsertLedgerDTO,
+    ledgers as ledgerSchema
+} from "../db/schemas/ledgers";
+import { validate } from "../libs/validators";
+
+import * as HTTPStatusCodes from "../status-codes";
+import * as HTTPStatusPhrases from "../status-phrases";
 
 const ledgers = new Hono<HonoBindings>({ strict: true }).basePath("/ledgers");
 
@@ -13,8 +21,31 @@ ledgers.get("/:id", c => {
     return c.json({ status: "ok", data: param });
 });
 
-ledgers.post("/create", async c => {
-    return c.json({ status: "ok", data: await c.req.json(), message: "ok" });
+ledgers.post("/create", validate("json", InsertLedgerDTO), async c => {
+    const db = c.get("db");
+    const data = c.req.valid("json");
+
+    try {
+        const ledger = await db.insert(ledgerSchema).values(data).returning();
+
+        return c.json(
+            {
+                status: HTTPStatusPhrases.CREATED,
+                data: ledger[0],
+                message: "success"
+            },
+            HTTPStatusCodes.CREATED
+        );
+    } catch (error) {
+        console.log(error);
+        return c.json(
+            {
+                status: HTTPStatusPhrases.INTERNAL_SERVER_ERROR,
+                message: "failed"
+            },
+            HTTPStatusCodes.INTERNAL_SERVER_ERROR
+        );
+    }
 });
 
 export default ledgers;

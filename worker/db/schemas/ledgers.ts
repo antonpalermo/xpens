@@ -1,5 +1,7 @@
 import { sql } from "drizzle-orm";
 import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { createInsertSchema } from "drizzle-orm/zod";
+import { z } from "zod";
 
 import nanoid from "../../libs/nanoid";
 
@@ -21,3 +23,7 @@ export const ledgers = sqliteTable(
     },
     table => [index("ledgers_id_index").on(table.id)]
 );
+
+export const InsertLedgerDTO = createInsertSchema(ledgers, {
+    name: z.string().min(3).max(250)
+});
