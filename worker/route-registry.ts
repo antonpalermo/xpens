@@ -5,5 +5,5 @@ import LedgerRoutes from "./routes/ledgers";
 const routes = [LedgerRoutes];
 
 export default function registerRoutes(app: Hono<HonoBindings>) {
-    return routes.forEach(route => app.route("/", route));
+    return routes.forEach((route) => app.route("/", route));
 }

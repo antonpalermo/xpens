@@ -1,10 +1,22 @@
 import { LedgerForm } from "./components/ledgers/form";
+import { useLedgers } from "./components/ledgers/use-ledgers";
 
 export function App() {
+    const { data: ledgers, isPending, isError } = useLedgers();
+
+    if (isPending) {
+        return <span>loading</span>;
+    }
+
+    if (isError) {
+        return <span>error</span>;
+    }
+
     return (
         <div>
-            <h1>Ledgers ni Jovie</h1>
+            <h1>Ledgers</h1>
             <LedgerForm />
+            {JSON.stringify(ledgers.data)}
         </div>
     );
 }
