@@ -20,10 +20,11 @@
         ]
     },
     "dependencies": {
+        "@better-auth/drizzle-adapter": "^1.7.30",
         "@tanstack/react-form": "^1.33.6",
         "@tanstack/react-query": "^5.108.7",
         "better-auth": "^1.7.30",
-        "drizzle-orm": "^1.0.0-rc.6",
+        "drizzle-orm": "^0.45.4",
         "hono": "^4.13.23",
         "nanoid": "^6.0.2",
         "react": "^19.3.1",
