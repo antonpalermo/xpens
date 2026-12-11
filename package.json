@@ -11,7 +11,8 @@
         "deploy": "npm run build && wrangler deploy",
         "typegen": "wrangler types --env-interface CloudflareBindings",
         "db:gen": "drizzle-kit generate --config drizzle.config.ts",
-        "db:migrate": "wrangler d1 migrations apply xpens"
+        "db:migrate": "wrangler d1 migrations apply xpens",
+        "auth:gen": "npx auth@latest generate --adapter drizzle --dialect sqlite --config ./auth-cli.ts --output ./worker/db/schemas/auth.ts"
     },
     "lint-staged": {
         "*": [
@@ -21,6 +22,7 @@
     "dependencies": {
         "@tanstack/react-form": "^1.33.6",
         "@tanstack/react-query": "^5.108.7",
+        "better-auth": "^1.7.30",
         "drizzle-orm": "^1.0.0-rc.6",
         "hono": "^4.13.23",
         "nanoid": "^6.0.2",
