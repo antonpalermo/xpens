@@ -12,7 +12,7 @@
         "typegen": "wrangler types --env-interface CloudflareBindings",
         "db:gen": "drizzle-kit generate --config drizzle.config.ts",
         "db:migrate": "wrangler d1 migrations apply xpens",
-        "auth:gen": "npx auth@latest generate --adapter drizzle --dialect sqlite --config ./auth-cli.ts --output ./worker/db/schemas/auth.ts"
+        "auth:gen": "npx auth@latest generate --config ./auth-cli.ts --output ./worker/db/schemas/auth.ts"
     },
     "lint-staged": {
         "*": [
