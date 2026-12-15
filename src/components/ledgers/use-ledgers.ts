@@ -9,13 +9,13 @@ type Response = {
 };
 
 export const LedgerQueryKeys = {
-    ledgers: "ledgers" as const,
+    ledgers: "ledgers" as const
 };
 
 export function useLedgers() {
     const query = useQuery({
         queryKey: [LedgerQueryKeys.ledgers],
-        queryFn: async () => await request<Response>("/api/ledgers"),
+        queryFn: async () => await request<Response>("/api/ledgers")
     });
 
     return { ...query };
@@ -29,8 +29,8 @@ export function useCreateLedger() {
         },
         onSuccess: async () => {
             await queryClient.invalidateQueries({
-                queryKey: [LedgerQueryKeys.ledgers],
+                queryKey: [LedgerQueryKeys.ledgers]
             });
-        },
+        }
     });
 }

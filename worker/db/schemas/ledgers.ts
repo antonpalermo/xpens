@@ -19,17 +19,17 @@ export const ledgers = sqliteTable(
         updatedAt: integer("updated_at", { mode: "timestamp_ms" })
             .default(sql`(cast(unixepoch('subsecond') * 1000 as integer))`)
             .$onUpdate(() => /* @__PURE__ */ new Date())
-            .notNull(),
+            .notNull()
     },
-    (table) => [index("ledgers_id_index").on(table.id)],
+    table => [index("ledgers_id_index").on(table.id)]
 );
 
 export const InsertLedgerDTO = createInsertSchema(ledgers, {
-    name: z.string().min(3).max(250),
+    name: z.string().min(3).max(250)
 });
 
 export const SelectLedgerDTO = createSelectSchema(ledgers, {
     id: z.string(),
     name: z.string(),
-    description: z.string().optional(),
+    description: z.string().optional()
 });

@@ -1,7 +1,7 @@
 import type z from "zod";
 import type {
     SelectLedgerDTO,
-    InsertLedgerDTO,
+    InsertLedgerDTO
 } from "../worker/db/schemas/ledgers";
 
 export type Ledger = z.infer<typeof SelectLedgerDTO>;
