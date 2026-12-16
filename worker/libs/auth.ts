@@ -8,6 +8,9 @@ export function createAuth(db: DB, env: CloudflareBindings) {
     return betterAuth({
         baseURL: env.BETTER_AUTH_URL,
         secret: env.BETTER_AUTH_SECRET,
-        database: drizzleAdapter(db, { schema, provider: "sqlite" })
+        database: drizzleAdapter(db, { schema, provider: "sqlite" }),
+        emailAndPassword: {
+            enabled: true,
+        },
     });
 }
