@@ -1,7 +1,12 @@
-import { LedgerForm } from "./components/ledgers/form";
-import { useLedgers } from "./components/ledgers/use-ledgers";
+import { createFileRoute } from "@tanstack/react-router";
+import { LedgerForm } from "../components/ledgers/form";
+import { useLedgers } from "../components/ledgers/use-ledgers";
 
-export function App() {
+export const Route = createFileRoute("/")({
+    component: RouteComponent,
+});
+
+function RouteComponent() {
     const { data: ledgers, isPending, isError } = useLedgers();
 
     if (isPending) {

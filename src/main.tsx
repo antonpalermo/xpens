@@ -2,12 +2,14 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { RouterProvider, createRouter } from "@tanstack/react-router";
 
 import "./index.css";
+import { routeTree } from "./routeTree.gen";
 
-import { App } from "./app.tsx";
-
+const router = createRouter({ routeTree });
 const root = document.getElementById("root");
+
 const queryClient = new QueryClient();
 
 if (!root) {
@@ -17,7 +19,7 @@ if (!root) {
 createRoot(root).render(
     <StrictMode>
         <QueryClientProvider client={queryClient}>
-            <App />
+            <RouterProvider router={router} />
         </QueryClientProvider>
-    </StrictMode>
+    </StrictMode>,
 );

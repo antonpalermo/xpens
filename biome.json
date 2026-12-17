@@ -28,13 +28,7 @@
             "!**/.tanstack",
             "!**/*.gen.ts",
             "!**/worker-configuration.d.ts",
-            "**",
-            "!**/node_modules",
-            "!**/dist",
-            "!**/.wrangler",
-            "!**/.tanstack",
-            "!**/*.gen.ts",
-            "!**/worker-configuration.d.ts"
+            "!**/routeTree.gen.ts"
         ]
     },
     "linter": {
@@ -47,15 +41,7 @@
             "!dist",
             "!.wrangler",
             "!worker-configuration.d.ts",
-            "!**/*.gen.ts",
-            "**",
-            "!dist",
-            "!.wrangler",
-            "!worker-configuration.d.ts",
-            "**",
-            "!dist",
-            "!.wrangler",
-            "!worker-configuration.d.ts"
+            "!**/*.gen.ts"
         ]
     },
     "javascript": {
