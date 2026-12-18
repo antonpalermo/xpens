@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LedgerForm } from "../components/ledgers/form";
-import { useLedgers } from "../components/ledgers/use-ledgers";
+import { LedgerForm } from "../../components/ledgers/form";
+import { useLedgers } from "../../components/ledgers/use-ledgers";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/_dashboard/")({
     component: RouteComponent,
 });
 
