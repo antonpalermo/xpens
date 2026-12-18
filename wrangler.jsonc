@@ -4,7 +4,7 @@
  */
 {
     "$schema": "node_modules/wrangler/config-schema.json",
-    "name": "xpens-new",
+    "name": "xpens",
     "main": "worker/index.ts",
     "compatibility_date": "2026-11-29",
     "assets": {
