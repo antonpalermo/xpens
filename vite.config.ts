@@ -10,15 +10,15 @@ import { tanstackRouter } from "@tanstack/router-plugin/vite";
 export default defineConfig({
     devtools: {
         // Remove this `apply` property to enable devtools for build as well
-        apply: "serve",
+        apply: "serve"
     },
     plugins: [
         tanstackRouter({
             target: "react",
-            autoCodeSplitting: true,
+            autoCodeSplitting: true
         }),
         react(),
         tailwindcss(),
-        cloudflare(),
-    ],
+        cloudflare()
+    ]
 });

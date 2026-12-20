@@ -14,17 +14,17 @@ export type HonoBindings = {
 
 const app = new Hono<HonoBindings>({ strict: true }).basePath("/api");
 
-app.on(["POST", "GET"], "/auth/*", (c) => {
+app.on(["POST", "GET"], "/auth/*", c => {
     const auth = createAuth(db, c.env);
     return auth.handler(c.req.raw);
 });
 
 registerRoutes(app);
 
-app.notFound((c) => {
+app.notFound(c => {
     return c.json(
         { status: HTTPStatusPhrases.NOT_FOUND, message: "failed" },
-        HTTPStatusCodes.NOT_FOUND,
+        HTTPStatusCodes.NOT_FOUND
     );
 });
 
@@ -33,9 +33,9 @@ app.onError((err, c) => {
     return c.json(
         {
             status: HTTPStatusPhrases.INTERNAL_SERVER_ERROR,
-            message: "failed",
+            message: "failed"
         },
-        HTTPStatusCodes.INTERNAL_SERVER_ERROR,
+        HTTPStatusCodes.INTERNAL_SERVER_ERROR
     );
 });
 
