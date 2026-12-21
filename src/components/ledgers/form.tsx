@@ -1,9 +1,18 @@
+import { useCreateLedger } from "@app/components/ledgers/use-ledgers";
+import {
+    Field,
+    FieldDescription,
+    FieldError,
+    FieldGroup,
+    FieldLabel
+} from "@app/components/ui/field";
+import type { LedgerPayload } from "@app/types";
 import { formOptions, useForm } from "@tanstack/react-form";
-import { useCreateLedger } from "./use-ledgers";
+import { Button } from "../ui/button";
+import { Input } from "../ui/input";
+import { Textarea } from "../ui/textarea";
 
-import type { LedgerPayload } from "../../types";
-
-const defaults: LedgerPayload = { name: "" };
+const defaults: LedgerPayload = { name: "", description: "" };
 
 const options = formOptions({
     defaultValues: defaults
@@ -27,27 +36,69 @@ export function LedgerForm() {
                 form.handleSubmit();
             }}
         >
-            <form.Field
-                name="name"
-                children={fields => (
-                    <>
-                        <input
-                            type="text"
-                            value={fields.state.value}
-                            onBlur={fields.handleBlur}
-                            onChange={e => fields.handleChange(e.target.value)}
-                        />
-                    </>
-                )}
-            />
-            <form.Subscribe
-                selector={state => [state.canSubmit, state.isSubmitting]}
-                children={([canSubmit, isSubmitting]) => (
-                    <button type="submit" disabled={!canSubmit}>
-                        {isSubmitting ? "..." : "Create"}
-                    </button>
-                )}
-            />
+            <FieldGroup>
+                <form.Field
+                    name="name"
+                    children={field => {
+                        const isInvalid =
+                            field.state.meta.isTouched &&
+                            !field.state.meta.isValid;
+
+                        return (
+                            <Field data-invalid={isInvalid}>
+                                <FieldLabel>Name</FieldLabel>
+                                <Input
+                                    type="text"
+                                    value={field.state.value}
+                                    onBlur={field.handleBlur}
+                                    onChange={e =>
+                                        field.handleChange(e.target.value)
+                                    }
+                                />
+                                {isInvalid && (
+                                    <FieldError
+                                        errors={field.state.meta.errors}
+                                    />
+                                )}
+                            </Field>
+                        );
+                    }}
+                />
+                <form.Field
+                    name="description"
+                    children={field => {
+                        const isInvalid =
+                            field.state.meta.isTouched &&
+                            !field.state.meta.isValid;
+
+                        return (
+                            <Field data-invalid={isInvalid}>
+                                <FieldLabel>Description</FieldLabel>
+                                <Textarea
+                                    onBlur={field.handleBlur}
+                                    onChange={e =>
+                                        field.handleChange(e.target.value)
+                                    }
+                                    rows={4}
+                                />
+                                {isInvalid && (
+                                    <FieldError
+                                        errors={field.state.meta.errors}
+                                    />
+                                )}
+                            </Field>
+                        );
+                    }}
+                />
+                <form.Subscribe
+                    selector={state => [state.canSubmit, state.isSubmitting]}
+                    children={([canSubmit, isSubmitting]) => (
+                        <Button type="submit" disabled={!canSubmit}>
+                            {isSubmitting ? "..." : "Create"}
+                        </Button>
+                    )}
+                />
+            </FieldGroup>
         </form>
     );
 }

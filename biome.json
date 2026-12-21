@@ -20,6 +20,7 @@
         "bracketSpacing": true,
         "expand": "auto",
         "useEditorconfig": true,
+        "trailingNewline": null,
         "includes": [
             "**",
             "!**/node_modules",
