@@ -1,7 +1,6 @@
 import { useCreateLedger } from "@app/components/ledgers/use-ledgers";
 import {
     Field,
-    FieldDescription,
     FieldError,
     FieldGroup,
     FieldLabel
@@ -10,7 +9,9 @@ import type { LedgerPayload } from "@app/types";
 import { formOptions, useForm } from "@tanstack/react-form";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
+import { Spinner } from "../ui/spinner";
 import { Textarea } from "../ui/textarea";
+import { toast } from "../ui/toast";
 
 const defaults: LedgerPayload = { name: "", description: "" };
 
@@ -24,7 +25,11 @@ export function LedgerForm() {
     const form = useForm({
         ...options,
         onSubmit: async ({ value }) => {
-            await mutation.mutateAsync(value);
+            toast.promise(mutation.mutateAsync(value), {
+                success: data => `${data} created`,
+                error: "error creating",
+                loading: "creating"
+            });
         }
     });
 
@@ -94,7 +99,10 @@ export function LedgerForm() {
                     selector={state => [state.canSubmit, state.isSubmitting]}
                     children={([canSubmit, isSubmitting]) => (
                         <Button type="submit" disabled={!canSubmit}>
-                            {isSubmitting ? "..." : "Create"}
+                            {isSubmitting && (
+                                <Spinner data-icon="inline-start" />
+                            )}
+                            {isSubmitting ? "Creating" : "Create"}
                         </Button>
                     )}
                 />
