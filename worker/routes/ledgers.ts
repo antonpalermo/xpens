@@ -1,10 +1,10 @@
 import { Hono } from "hono";
 import type { HonoBindings } from "..";
+import { db } from "../db/instance";
 import {
     InsertLedgerDTO,
     ledgers as ledgerSchema
 } from "../db/schemas/ledgers";
-import { db } from "../db/instance";
 import { validate } from "../libs/validators";
 
 import * as HTTPStatusCodes from "../status-codes";

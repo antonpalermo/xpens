@@ -6,11 +6,6 @@ import {
     CardHeader,
     CardTitle
 } from "@app/components/ui/card";
-import {
-    Heading,
-    HeadingDescription,
-    HeadingTitle
-} from "@app/components/ui/heading";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_dashboard/create/ledger")({

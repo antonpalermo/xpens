@@ -1,5 +1,5 @@
-import { createAuth } from "./worker/libs/auth";
 import { createDatabase } from "./worker/db/create-db";
+import { createAuth } from "./worker/libs/auth";
 
 const placeholderD1 = {} as D1Database;
 const db = createDatabase(placeholderD1);
