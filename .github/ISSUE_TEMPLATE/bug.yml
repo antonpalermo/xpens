@@ -1,0 +1,54 @@
+name: Bug report
+description: Report unexpected behavior and define how to verify the fix.
+title: "[Bug] "
+labels: [ "bug" ]
+body:
+    - type: markdown
+      attributes:
+          value: Use fictional data. Remove personal information, tokens and financial details from screenshots or logs. Report sensitive security issues privately.
+    - type: textarea
+      id: steps
+      attributes:
+          label: Steps to reproduce
+          description: Include the starting state and the shortest sequence that triggers the problem.
+          placeholder: |
+              1. Open the Create ledger form with a test account.
+              2. Enter Travel as the name.
+              3. Submit once and read the notification.
+      validations:
+          required: true
+    - type: textarea
+      id: actual
+      attributes:
+          label: Actual behavior
+          placeholder: The notification says “undefined created” even though the ledger was saved.
+      validations:
+          required: true
+    - type: textarea
+      id: expected
+      attributes:
+          label: Expected behavior
+          placeholder: The notification should confirm that Travel was created.
+      validations:
+          required: true
+    - type: input
+      id: environment
+      attributes:
+          label: Environment
+          description: Include the app URL or local build, browser, device and commit if known. Omit private URL parameters.
+          placeholder: Local development, Chrome on Windows, latest main
+    - type: textarea
+      id: acceptance
+      attributes:
+          label: Acceptance criteria
+          description: Write one observable result per Markdown checkbox. Include the original reproduction and a related regression check.
+          placeholder: |
+              - [ ] Repeating the steps shows “Travel created” after a successful save.
+              - [ ] A failed save shows an error without a success notification.
+      validations:
+          required: true
+    - type: textarea
+      id: context
+      attributes:
+          label: Supporting context
+          description: Optional. Include frequency, impact, sanitized evidence or related issues.

@@ -1,0 +1,39 @@
+name: Feature request
+description: Propose one user-facing improvement to Xpens.
+title: "[Feature] "
+labels: [ "feature" ]
+body:
+    - type: textarea
+      id: outcome
+      attributes:
+          label: User story
+          description: Who needs this, what should they be able to do, and why?
+          placeholder: As a ledger owner, I want to rename a ledger so I can correct a typo without losing its history.
+      validations:
+          required: true
+    - type: textarea
+      id: scope
+      attributes:
+          label: Scope
+          description: Describe what belongs in this ticket and what can wait.
+          placeholder: |
+              Include renaming an existing ledger from its details page.
+              Exclude changes to the description or ownership.
+      validations:
+          required: true
+    - type: textarea
+      id: acceptance
+      attributes:
+          label: Acceptance criteria
+          description: Write one observable result per Markdown checkbox. Cover success and a relevant failure or boundary case.
+          placeholder: |
+              - [ ] After saving a new name and refreshing, the ledger list shows the new name.
+              - [ ] Renaming preserves all existing entries.
+              - [ ] A blank name shows an error and leaves the previous name unchanged.
+      validations:
+          required: true
+    - type: textarea
+      id: context
+      attributes:
+          label: Supporting context
+          description: Optional. Link related issues or add a sketch using fictional data.
