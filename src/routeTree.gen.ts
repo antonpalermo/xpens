@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as DashboardRouteRouteImport } from './routes/_dashboard/route'
+import { Route as AuthRegisterRouteImport } from './routes/_auth/register'
 import { Route as DashboardIndexRouteImport } from './routes/_dashboard/index'
 import { Route as DashboardCreateLedgerRouteImport } from './routes/_dashboard/create/ledger'
 
 const DashboardRouteRoute = DashboardRouteRouteImport.update({
   id: '/_dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRegisterRoute = AuthRegisterRouteImport.update({
+  id: '/_auth/register',
+  path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardIndexRoute = DashboardIndexRouteImport.update({
@@ -30,28 +36,37 @@ const DashboardCreateLedgerRoute = DashboardCreateLedgerRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof DashboardIndexRoute
+  '/register': typeof AuthRegisterRoute
   '/create/ledger': typeof DashboardCreateLedgerRoute
 }
 export interface FileRoutesByTo {
+  '/register': typeof AuthRegisterRoute
   '/': typeof DashboardIndexRoute
   '/create/ledger': typeof DashboardCreateLedgerRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_dashboard': typeof DashboardRouteRouteWithChildren
+  '/_auth/register': typeof AuthRegisterRoute
   '/_dashboard/': typeof DashboardIndexRoute
   '/_dashboard/create/ledger': typeof DashboardCreateLedgerRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/create/ledger'
+  fullPaths: '/' | '/register' | '/create/ledger'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/create/ledger'
-  id: '__root__' | '/_dashboard' | '/_dashboard/' | '/_dashboard/create/ledger'
+  to: '/register' | '/' | '/create/ledger'
+  id:
+    | '__root__'
+    | '/_dashboard'
+    | '/_auth/register'
+    | '/_dashboard/'
+    | '/_dashboard/create/ledger'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   DashboardRouteRoute: typeof DashboardRouteRouteWithChildren
+  AuthRegisterRoute: typeof AuthRegisterRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -61,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof DashboardRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_auth/register': {
+      id: '/_auth/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof AuthRegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_dashboard/': {
@@ -96,6 +118,7 @@ const DashboardRouteRouteWithChildren = DashboardRouteRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   DashboardRouteRoute: DashboardRouteRouteWithChildren,
+  AuthRegisterRoute: AuthRegisterRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
