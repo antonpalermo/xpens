@@ -17,7 +17,7 @@ import { Spinner } from "@app/components/ui/spinner";
 import { authClient } from "@app/libs/auth";
 import { type UserPayload, UserSchema } from "@app/types";
 import { formOptions, useForm } from "@tanstack/react-form";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_auth/register")({
     component: RouteComponent
@@ -38,11 +38,24 @@ const options = formOptions({
 });
 
 function RouteComponent() {
+    const navigate = useNavigate();
     const form = useForm({
         ...options,
         onSubmit: async ({ value }) => {
             const { confirmPassword, ...payload } = value;
-            await authClient.signUp.email({ ...payload, callbackURL: "/" });
+            await authClient.signUp.email(
+                { ...payload, callbackURL: "/" },
+                {
+                    onSuccess: () => {
+                        // NOTE: not part of feat #71 scope
+                        // TODO: uncomment if email is part of the ticket scope.
+                        // if (!data.user.emailVerified) {
+                        //     navigate({ to: "/email-confirmation" });
+                        // }
+                        navigate({ to: "/" });
+                    }
+                }
+            );
         }
     });
 
