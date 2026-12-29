@@ -14,23 +14,35 @@ import {
 } from "@app/components/ui/field";
 import { Input } from "@app/components/ui/input";
 import { Spinner } from "@app/components/ui/spinner";
-import { useForm } from "@tanstack/react-form";
+import { authClient } from "@app/libs/auth";
+import { type UserPayload, UserSchema } from "@app/types";
+import { formOptions, useForm } from "@tanstack/react-form";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_auth/register")({
     component: RouteComponent
 });
 
+const defaults: UserPayload = {
+    name: "",
+    email: "",
+    password: "",
+    confirmPassword: ""
+};
+
+const options = formOptions({
+    defaultValues: defaults,
+    validators: {
+        onChange: UserSchema
+    }
+});
+
 function RouteComponent() {
     const form = useForm({
-        defaultValues: {
-            name: "",
-            email: "",
-            password: "",
-            confirmPassword: ""
-        },
+        ...options,
         onSubmit: async ({ value }) => {
-            console.log(value);
+            const { confirmPassword, ...payload } = value;
+            await authClient.signUp.email({ ...payload, callbackURL: "/" });
         }
     });
 

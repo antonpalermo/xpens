@@ -1,5 +1,7 @@
 import { defineRelationsPart, sql } from "drizzle-orm";
 import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { createInsertSchema } from "drizzle-orm/zod";
+import z from "zod";
 
 export const user = sqliteTable("user", {
     id: text("id").primaryKey(),
@@ -114,3 +116,14 @@ export const authRelations = defineRelationsPart(
         }
     })
 );
+
+export const InsertUserDTO = createInsertSchema(user, {
+    name: z.string().min(3),
+    email: z.email().min(1)
+}).omit({
+    id: true,
+    image: true,
+    emailVerified: true,
+    createdAt: true,
+    updatedAt: true
+});
