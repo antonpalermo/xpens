@@ -53,6 +53,22 @@ function RouteComponent() {
                         //     navigate({ to: "/email-confirmation" });
                         // }
                         navigate({ to: "/" });
+                    },
+                    onError: context => {
+                        if (context.error.status === 401) {
+                            for (const name of ["email", "password"] as const) {
+                                form.setFieldMeta(name, prev => ({
+                                    ...prev,
+                                    isTouched: true,
+                                    errorMap: {
+                                        ...prev.errorMap,
+                                        onSubmit: {
+                                            message: "Invalid email or password"
+                                        }
+                                    }
+                                }));
+                            }
+                        }
                     }
                 }
             );
@@ -80,6 +96,7 @@ function RouteComponent() {
                                 const isInvalid =
                                     field.state.meta.isTouched &&
                                     !field.state.meta.isValid;
+
                                 return (
                                     <Field data-invalid={isInvalid}>
                                         <FieldLabel htmlFor={field.name}>
@@ -99,11 +116,6 @@ function RouteComponent() {
                                             placeholder="JaneDoe@example.co"
                                             autoComplete="off"
                                         />
-                                        {isInvalid && (
-                                            <FieldError
-                                                errors={field.state.meta.errors}
-                                            />
-                                        )}
                                     </Field>
                                 );
                             }}
@@ -116,10 +128,11 @@ function RouteComponent() {
                                     !field.state.meta.isValid;
 
                                 return (
-                                    <Field>
+                                    <Field data-invalid={isInvalid}>
                                         <FieldLabel>Password</FieldLabel>
                                         <Input
                                             type="password"
+                                            name="password"
                                             value={field.state.value}
                                             onBlur={field.handleBlur}
                                             placeholder="Password"
